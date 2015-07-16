@@ -1,1 +1,4 @@
-Welcome to the blog wiki!
+这里记录我的技术博客
+
+# database
+## [mongodb最佳实践]
