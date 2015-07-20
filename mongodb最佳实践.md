@@ -19,8 +19,8 @@
   * $push, $pop, $pull, $pushAll, $pullAll, $addToSet
 * document
   * 最大文档大小是16mb
-  * 原子性只能在操作当个文档时才能保证
-  * mongod每60s同步磁盘一次，在设计时考虑这点
+  * 原子性只能在操作当个文档时才能保证, mongo本身不支持事务,跨文档可以考虑[２阶段提交](http://docs.mongodb.org/manual/tutorial/perform-two-phase-commits/)
+  * journaling功能每100ms同步修改到磁盘(默认启用)，设计时考虑这点
 * 常见模式
   * 包含关系
     * 能用包含来描述的使用嵌入文档方式
@@ -28,8 +28,11 @@
     * 如果这个“对”经常跟“一”一起出现，那么用嵌入的方式会使读更加高效
     * 如果需要更高的灵活性，则最好引用的方式
   * 多对多关系
-    * 
+    * 比如说a与b的关系是多对多，如果查询a的时候一般也需要查询b,则在a里面引用b,反则反之
 * 查询和索引
+* 相关文档
+  * https://www.mongodb.com/presentations/schema-design-basics-1
+  * https://www.mongodb.com/presentations/schema-design-principles-and-practice
 
 ###query design
 
@@ -40,10 +43,11 @@
 * 默认开启journaling, 这样能从崩溃中恢复，提高节点的持久性
 * 内存应该要能装下所有在线数据
 * 优先考虑加内存，然后才是分片(sharding)
+* [禁用linux NUMA](http://docs.mongodb.org/manual/administration/production-notes/#mongodb-and-numa-hardware)
+* [增加open file/process limit](http://docs.mongodb.org/manual/administration/production-notes/#recommended-configuration)
 
 ###高可用性和持久性
 * 使用replication
-
 
 ###相关文档
 * https://www.mongodb.com/blog/post/operations-best-practices-part-1-laying-groundwork-mongodb-high-performance
