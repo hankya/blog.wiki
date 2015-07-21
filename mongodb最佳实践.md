@@ -48,6 +48,7 @@
 
 ###高可用性和持久性
 * 使用replication
+* 经常备份数据库
 
 ###相关文档
 * https://www.mongodb.com/blog/post/operations-best-practices-part-1-laying-groundwork-mongodb-high-performance
