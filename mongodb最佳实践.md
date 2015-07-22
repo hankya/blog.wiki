@@ -30,11 +30,11 @@
   * 多对多关系
     * 比如说a与b的关系是多对多，如果查询a的时候一般也需要查询b,则在a里面引用b,反则反之
 * 查询和索引
+　* 根据数据的应用场景来规划查询和索引
+  * 索引的使用会影响插入和修改的性能
 * 相关文档
   * https://www.mongodb.com/presentations/schema-design-basics-1
   * https://www.mongodb.com/presentations/schema-design-principles-and-practice
-
-###query design
 
 ###从RDBMS迁移到mongodb
 * https://s3.amazonaws.com/info-mongodb-com/RDBMStoMongoDBMigration.pdf
